@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Persistent Page Highlighter",
+  "version": "1.0.0",
+  "description": "Highlight text on any webpage and restore it across reloads.",
+  "permissions": ["storage", "contextMenus"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/high-16.png",
+    "32": "icons/high-32.png",
+    "48": "icons/high-48.png",
+    "128": "icons/high-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js", "restore-content.js"],
+      "css": ["highlights.css"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}
